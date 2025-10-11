@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Cuts | Premium Barber Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header Styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background-color: #1a1a1a;
+      color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      color: #d4af37;
+    }
+
+    .logo i {
+      margin-right: 0.5rem;
+      font-size: 1.8rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 10%;
+      color: white;
+      text-align: left;
+    }
+
+    #hero-text {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    #hero-btn {
+      background-color: #d4af37;
+      color: #1a1a1a;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+
+    #hero-btn:hover {
+      background-color: #b8941f;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Trending Section */
+    .hairstyles-section {
+      padding: 4rem 5%;
+      background-color: #f5f5f5;
+    }
+
+    .hairstyles-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      color: #1a1a1a;
+      position: relative;
+    }
+
+    .hairstyles-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #d4af37;
+      margin: 10px auto;
+    }
+
+    /* Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #1a1a1a;
+    }
+
+    .card p {
+      color: #666;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .price-tag {
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .book-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #1a1a1a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .book-btn:hover {
+      background-color: #d4af37;
+      color: #1a1a1a;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 4rem 5%;
+      background-color: #1a1a1a;
+      color: white;
+      text-align: center;
+    }
+
+    .services-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: white;
+      position: relative;
+    }
+
+    .services-title:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #d4af37;
+      margin: 10px auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: #2a2a2a;
+      padding: 2rem;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      color: #d4af37;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: #ccc;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 4rem 5%;
+      display: flex;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 3rem;
+    }
+
+    .about-image {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .about-content {
+      flex: 1;
+    }
+
+    .about-content h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+      position: relative;
+    }
+
+    .about-content h2:after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: #d4af37;
+      margin: 10px 0;
+    }
+
+    .about-content p {
+      margin-bottom: 1.5rem;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* Newsletter Section */
+    .newsletter {
+      padding: 4rem 5%;
+      background-color: #d4af37;
+      color: #1a1a1a;
+      text-align: center;
+    }
+
+    .newsletter-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .newsletter-container h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .newsletter-container p {
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 1rem;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .newsletter-form button {
+      background-color: #1a1a1a;
+      color: white;
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .newsletter-form button:hover {
+      background-color: #333;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #1a1a1a;
+      color: white;
+      padding: 3rem 5% 1.5rem;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      color: #d4af37;
+    }
+
+    .footer-logo i {
+      margin-right: 0.5rem;
+      font-size: 1.8rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #d4af37;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: #2a2a2a;
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      background-color: #d4af37;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2a2a2a;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 5% auto;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #666;
+      transition: color 0.3s;
+    }
+
+    .close-modal:hover {
+      color: #d4af37;
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+      text-align: center;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #d4af37;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .billing-section {
+      margin-top: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+    }
+
+    .billing-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+
+    .submit-btn {
+      background-color: #d4af37;
+      color: #1a1a1a;
+      border: none;
+      padding: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background-color 0.3s;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover {
+      background-color: #b8941f;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 1rem;
+      }
+      
+      nav {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      #hero-text {
+        font-size: 2.2rem;
+      }
+      
+      .about-section {
+        flex-direction: column;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+      }
+      
+      .footer-container {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+      }
+      
+      .footer-links, .footer-contact {
+        align-items: center;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        height: 60vh;
+        padding: 0 5%;
+      }
+      
+      #hero-text {
+        font-size: 1.8rem;
+      }
+      
+      .hairstyles-title, .services-title {
+        font-size: 2rem;
+      }
+      
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body> 
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-cut"></i>
+      <span><strong>Elite Cuts</strong></span>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#hairstyles">Hairstyles</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1 id="hero-text">Precision Cuts <br> 
+      & Classic Styles</h1>
+    <p style="margin-bottom: 1.5rem; font-size: 1.2rem;">Experience the art of traditional barbering with modern techniques</p>
+    <button id="hero-btn">Book Appointment</button>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section" id="services">
+    <h2 class="services-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-cut"></i>
+        </div>
+        <h3>Haircut & Styling</h3>
+        <p>Professional haircuts tailored to your style and personality.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-air-freshener"></i>
+        </div>
+        <h3>Beard Trimming</h3>
+        <p>Precision beard shaping and trimming for a sharp, clean look.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-spa"></i>
+        </div>
+        <h3>Hot Towel Shave</h3>
+        <p>Traditional hot towel shave for the ultimate grooming experience.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <i class="fas fa-palette"></i>
+        </div>
+        <h3>Hair Coloring</h3>
+        <p>Expert hair coloring services to enhance your natural look.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hairstyles Section -->
+  <section class="hairstyles-section" id="hairstyles">
+    <h2 class="hairstyles-title">Popular Hairstyles</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" alt="Classic Fade">
+        <div class="card-content">
+          <h3>Classic Fade</h3>
+          <p>A timeless fade that transitions smoothly from short to long.</p>
+          <span class="price-tag">$35</span>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Pompadour">
+        <div class="card-content">
+          <h3>Pompadour</h3>
+          <p>Voluminous and stylish, this classic never goes out of fashion.</p>
+          <span class="price-tag">$40</span>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Undercut">
+        <div class="card-content">
+          <h3>Undercut</h3>
+          <p>Sharp contrast between short sides and longer top for a modern look.</p>
+          <span class="price-tag">$38</span>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1596704012031-3d85d06932bb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Buzz Cut">
+        <div class="card-content">
+          <h3>Buzz Cut</h3>
+          <p>Low maintenance and always in style, perfect for a clean look.</p>
+          <span class="price-tag">$25</span>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1567894340315-6d1f5a3e0f2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Textured Crop">
+        <div class="card-content">
+          <h3>Textured Crop</h3>
+          <p>Modern textured cut with movement and definition.</p>
+          <span class="price-tag">$42</span>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Beard Styling">
+        <div class="card-content">
+          <h3>Beard Styling</h3>
+          <p>Professional beard shaping and conditioning for a polished look.</p>
+          <span class="price-tag">$20</span>
+          <button class="book-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Barber at work">
+    </div>
+    <div class="about-content">
+      <h2>About Elite Cuts</h2>
+      <p>Founded in 2010, Elite Cuts has been providing premium barber services to the community. Our skilled barbers combine traditional techniques with modern styles to give you the perfect look.</p>
+      <p>We believe that a great haircut is more than just a service - it's an experience. That's why we focus on creating a relaxing atmosphere where you can unwind while we take care of your grooming needs.</p>
+      <p>Our team is constantly trained in the latest trends and techniques to ensure we deliver the highest quality service to every client.</p>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter">
+    <div class="newsletter-container">
+      <h2>Stay Updated</h2>
+      <p>
+        Subscribe to our newsletter to receive updates on new styles, special offers, and grooming tips from our expert barbers.
+      </p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="footer-container">
+      <div class="footer-logo">
+        <i class="fas fa-cut"></i>
+        <span><strong>Elite Cuts</strong></span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#hairstyles">Hairstyles</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-contact">
+        <p><i class="fas fa-map-marker-alt"></i> 123 Barber Street, City</p>
+        <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+        <p><i class="fas fa-envelope"></i> info@elitecuts.com</p>
+      </div>
+
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; 2023 Elite Cuts. All rights reserved.</p>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2 class="modal-title">Book Your Appointment</h2>
+      <form class="booking-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="billing-section">
+          <h3 class="billing-title">Billing Details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="country">Country/Region</label>
+            <select id="country" name="country" required>
+              <option value="">Select Country</option>
+              <option value="us">United States</option>
+              <option value="ca">Canada</option>
+              <option value="uk">United Kingdom</option>
+              <option value="au">Australia</option>
+              <option value="de">Germany</option>
+              <option value="fr">France</option>
+              <option value="jp">Japan</option>
+              <!-- More countries can be added -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">House Address</label>
+            <input type="text" id="address" name="address" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="payment">Payment Method</label>
+            <select id="payment" name="payment" required>
+              <option value="">Select Payment Method</option>
+              <option value="paypal">PayPal</option>
+              <option value="cashapp">CashApp</option>
+              <option value="venmo">Venmo</option>
+            </select>
+          </div>
+        </div>
+        
+        <button type="submit" class="submit-btn">Complete Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('bookingModal');
+      const bookButtons = document.querySelectorAll('.book-btn, #hero-btn');
+      const closeModal = document.querySelector('.close-modal');
+      
+      // Open modal when any Book Now button is clicked
+      bookButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          modal.style.display = 'block';
+          document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+      });
+      
+      // Close modal when X is clicked
+      closeModal.addEventListener('click', function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+      });
+      
+      // Close modal when clicking outside the modal content
+      window.addEventListener('click', function(event) {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+          document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+      });
+      
+      // Form submission
+      const bookingForm = document.querySelector('.booking-form');
+      bookingForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        alert('Thank you for your booking! We will contact you shortly to confirm your appointment.');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Restore scrolling
+        bookingForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
